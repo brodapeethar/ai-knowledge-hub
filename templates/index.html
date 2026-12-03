@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Knowledge Hub</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="logo">
+                AI
+            </div>
+
+            <div>
+                <h2>Knowledge Hub</h2>
+                <span>Document Intelligence</span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <p class="section-title">
+                KNOWLEDGE BASE
+            </p>
+
+            <div id="document-list">
+
+                {% if documents %}
+
+                    {% for document in documents %}
+
+                    <div class="document">
+                        <span>📄</span>
+
+                        <div>
+                            <strong>
+                                {{ document.filename }}
+                            </strong>
+
+                            <small>
+                                {{ document.pages }} pages
+                            </small>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty">
+                        No documents indexed yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="upload-area">
+
+            <label for="file-input">
+
+                <div class="upload-icon">
+                    +
+                </div>
+
+                <strong>
+                    Upload PDF
+                </strong>
+
+                <span>
+                    Add knowledge to your AI
+                </span>
+
+            </label>
+
+            <input
+                type="file"
+                id="file-input"
+                accept=".pdf"
+            >
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <span class="status-dot"></span>
+
+            <span>
+                AI System Ready
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    INTELLIGENT DOCUMENT SEARCH
+                </p>
+
+                <h1>
+                    Ask your knowledge base.
+                </h1>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                Online
+
+            </div>
+
+        </header>
+
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="badge">
+                    RAG POWERED
+                </span>
+
+                <h2>
+                    Your documents.
+                    <br>
+                    <span>One intelligent assistant.</span>
+                </h2>
+
+                <p>
+                    Upload your documents and ask questions.
+                    The system retrieves relevant information
+                    before generating an answer.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="chat-section">
+
+            <div id="chat-container">
+
+                <div class="welcome-message">
+
+                    <div class="ai-avatar">
+                        AI
+                    </div>
+
+                    <div class="message">
+
+                        <strong>
+                            Knowledge Assistant
+                        </strong>
+
+                        <p>
+                            Hello! Upload a PDF and ask me
+                            anything about its contents.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-container">
+
+                <textarea
+                    id="question"
+                    placeholder="Ask something about your documents..."
+                    rows="2"
+                ></textarea>
+
+                <button id="ask-button">
+
+                    <span>
+                        Ask AI
+                    </span>
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Answers are generated from your uploaded documents.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
